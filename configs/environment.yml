@@ -1,0 +1,14 @@
+# configs/environment.yml — Azure ML Environment Spec (document Section 5)
+# Azure ML builds and manages the container automatically from this file.
+# You do NOT run docker build — Azure ML handles it.
+# The only container-relevant task you own is the ci/check_deps.sh CI gate.
+
+name: powernative-finetuning-env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - -r requirements.txt

@@ -1,0 +1,9 @@
+# configs/eval_decoding.yaml — FROZEN evaluation decoding policy
+# DO NOT change between baseline and post-FT runs
+temperature: 0.0
+top_p: 1.0
+max_new_tokens: 1024
+do_sample: false
+stop_tokens: ["<|im_end|>", "</s>"]
+inference_engine: "llama_server"
+policy_version: "v1"

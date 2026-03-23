@@ -1,0 +1,92 @@
+[
+  {
+    "id": "P01",
+    "title": "DAX Time Intelligence",
+    "category": "dax",
+    "prompt": "Write a DAX measure that calculates the Year-over-Year % growth for Sales Amount, handling blank values when prior year data doesn't exist.",
+    "context": "Table: Sales with columns [Date], [SalesAmount], [ProductID], [RegionID]",
+    "expected_functions": ["DIVIDE","CALCULATE","SAMEPERIODLASTYEAR","SUM","ISBLANK"],
+    "scoring_rubric": {"syntactic_correctness": 0.30, "runs_without_error": 0.30, "best_practices": 0.25, "edge_cases": 0.15}
+  },
+  {
+    "id": "P02",
+    "title": "DAX Row-Level Security",
+    "category": "dax",
+    "prompt": "Write a DAX RLS filter expression for a table called 'Sales' where users should only see rows where the 'Region' column matches their email domain from USERPRINCIPALNAME().",
+    "context": "Table: Sales with columns [Region], [SalesAmount], [UserEmail]",
+    "expected_functions": ["USERPRINCIPALNAME","RIGHT","FIND","LEN"],
+    "scoring_rubric": {"syntactic_correctness": 0.30, "runs_without_error": 0.30, "best_practices": 0.25, "edge_cases": 0.15}
+  },
+  {
+    "id": "P03",
+    "title": "DAX Complex Aggregation",
+    "category": "dax",
+    "prompt": "Create a DAX measure called 'Running Total Sales' that computes a cumulative sum of [Sales Amount] sorted by Date, resetting each year.",
+    "context": "Table: Sales with columns [Date], [SalesAmount]. Date table: DateTable with [Date], [Year]",
+    "expected_functions": ["CALCULATE","FILTER","ALL","ALLEXCEPT","SUM","DATESINPERIOD"],
+    "scoring_rubric": {"syntactic_correctness": 0.30, "runs_without_error": 0.30, "best_practices": 0.25, "edge_cases": 0.15}
+  },
+  {
+    "id": "P04",
+    "title": "M-Query Data Transformation",
+    "category": "mquery",
+    "prompt": "Write Power Query M code to unpivot all month columns (Jan, Feb, Mar ... Dec) into rows with two columns: 'Month' and 'Value', from a table called SalesData.",
+    "context": "Source table: SalesData with columns [Product, Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]",
+    "expected_steps": ["Source","Table.Unpivot","Table.RenameColumns"],
+    "scoring_rubric": {"syntactic_correctness": 0.30, "runs_without_error": 0.30, "best_practices": 0.25, "edge_cases": 0.15}
+  },
+  {
+    "id": "P05",
+    "title": "M-Query Error Handling",
+    "category": "mquery",
+    "prompt": "Write an M query function that connects to a REST API endpoint, parses the JSON response, and handles HTTP errors gracefully by returning an empty table.",
+    "context": "REST API endpoint returns JSON array of records. Must handle 4xx and 5xx HTTP errors.",
+    "expected_steps": ["try","otherwise","Web.Contents","Json.Document","Table.FromRecords"],
+    "scoring_rubric": {"syntactic_correctness": 0.30, "runs_without_error": 0.30, "best_practices": 0.25, "edge_cases": 0.15}
+  },
+  {
+    "id": "P06",
+    "title": "Semantic Model Relationship",
+    "category": "semantic_model",
+    "prompt": "Define a TMDL semantic model relationship between a 'Sales' fact table and a 'Date' dimension table using SalesDate as the foreign key. Include cardinality and cross-filter direction.",
+    "context": "Tables: Sales [SalesDate, SalesAmount, ProductID], Date [DateKey, Year, Month, Quarter]",
+    "expected_keywords": ["relationship","fromColumn","toColumn","cardinality","crossFilteringBehavior","manyToOne"],
+    "scoring_rubric": {"syntactic_correctness": 0.30, "runs_without_error": 0.30, "best_practices": 0.25, "edge_cases": 0.15}
+  },
+  {
+    "id": "P07",
+    "title": "Semantic Model Calculated Column",
+    "category": "semantic_model",
+    "prompt": "In a semantic model, write a calculated column in the Orders table that categorizes order size as 'Small' (<100), 'Medium' (100-1000), or 'Large' (>1000) based on the OrderAmount column.",
+    "context": "Table: Orders with columns [OrderID, OrderAmount, CustomerID, OrderDate]",
+    "expected_functions": ["SWITCH","TRUE","IF"],
+    "scoring_rubric": {"syntactic_correctness": 0.30, "runs_without_error": 0.30, "best_practices": 0.25, "edge_cases": 0.15}
+  },
+  {
+    "id": "P08",
+    "title": "Visual JSON Conditional Formatting",
+    "category": "visual_json",
+    "prompt": "Write the Power BI visual JSON configuration to apply conditional formatting on a bar chart where bars turn red if Sales < Target and green if Sales >= Target.",
+    "context": "Bar chart visual with measures: [Sales], [Target]. Colors: Red=#FF0000, Green=#00B050",
+    "expected_keywords": ["conditionalFormatting","rules","color","foregroundColor","backgroundColor"],
+    "scoring_rubric": {"syntactic_correctness": 0.30, "runs_without_error": 0.30, "best_practices": 0.25, "edge_cases": 0.15}
+  },
+  {
+    "id": "P09",
+    "title": "Visual JSON Tooltip",
+    "category": "visual_json",
+    "prompt": "Write the JSON config for a Power BI table visual that shows a custom tooltip with Product Name, Sales Amount, and Profit Margin when hovering over a row.",
+    "context": "Table visual with fields: [ProductName], [SalesAmount], [ProfitMargin]. ProfitMargin formatted as percentage.",
+    "expected_keywords": ["tooltips","tooltip","customTooltip","fields","format"],
+    "scoring_rubric": {"syntactic_correctness": 0.30, "runs_without_error": 0.30, "best_practices": 0.25, "edge_cases": 0.15}
+  },
+  {
+    "id": "P10",
+    "title": "Architecture and Optimization",
+    "category": "dax",
+    "prompt": "A Power BI report is slow because a DAX measure iterates over 10 million rows using SUMX with nested RELATED() calls. Explain why this is slow and rewrite it using a more efficient pattern.",
+    "context": "Slow measure: TotalCost = SUMX(Sales, Sales[Quantity] * RELATED(Products[UnitCost])). Tables: Sales [SalesID, ProductID, Quantity], Products [ProductID, UnitCost]",
+    "expected_functions": ["SUMX","RELATED","SUM","CALCULATE","DIVIDE"],
+    "scoring_rubric": {"syntactic_correctness": 0.30, "runs_without_error": 0.30, "best_practices": 0.25, "edge_cases": 0.15}
+  }
+]

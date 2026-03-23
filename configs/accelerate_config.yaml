@@ -1,0 +1,7 @@
+# configs/accelerate_config.yaml
+# CRITICAL: num_processes=1 — Unsloth does not support multi-GPU
+compute_environment: LOCAL_MACHINE
+distributed_type: NO
+mixed_precision: bf16
+num_processes: 1
+use_cpu: false

@@ -1,0 +1,75 @@
+# Power Native Fine-Tuning Pipeline — requirements.txt
+# LightningAI (testing) → Azure A100 (production)
+# Install: pip install -r requirements.txt
+
+# GPU / Compute
+torch>=2.4,<3.0
+
+# Unsloth (Linux + CUDA only — handles 4-bit NF4 internally)
+unsloth[colab-new]
+
+# Core Training Stack
+transformers>=4.51.3,<4.57.0
+trl>=0.9.0,<0.13.0
+peft>=0.13.0,<0.15.0
+bitsandbytes>=0.45.5,!=0.46.0,!=0.48.0
+accelerate>=0.34.0,<0.40.0
+datasets>=2.19.0,<3.0
+sentencepiece>=0.1.99
+huggingface_hub>=0.24.0,<0.30.0
+safetensors>=0.4.3
+tokenizers>=0.19.1
+
+# MLflow + Azure ML
+mlflow>=2.13,<3.0
+azureml-mlflow>=1.18
+azureml-core>=1.54
+azure-storage-blob>=12.19
+
+# Evaluation Engine
+groq>=0.9.0
+streamlit>=1.35.0
+plotly>=5.21.0
+
+# RAGAS
+ragas>=0.1.21
+langchain>=0.2.0
+langchain-groq>=0.1.0
+langchain-community>=0.2.0
+
+# Gradio Dashboard
+gradio>=4.0.0
+
+# PDF Ingestion
+pypdf>=4.0
+
+# Data Utilities
+requests>=2.31
+pandas>=2.0,<3.0
+pyarrow>=14.0
+jsonschema>=4.22.0
+chardet>=5.2.0
+tqdm>=4.66.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+numpy>=1.24,<2.0
+orjson
+
+# Hardware Telemetry
+pynvml>=11.5
+psutil>=5.9
+
+# Parsing
+pyparsing>=3.1.0
+sqlglot
+
+# CLI
+rich>=13.0
+
+# Evaluation metrics (optional extras)
+evaluate
+codebleu
+sacrebleu
+bert-score
+scikit-learn
+scipy

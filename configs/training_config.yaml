@@ -1,0 +1,97 @@
+# ================================================================
+# configs/training_config.yaml
+# Platform : Lightning AI (test) → Azure ML A100 (production)
+# ================================================================
+seed: 42
+data_seed: 42
+data:
+  github:
+    enabled: false
+    repo_url: "https://github.com/Vsravanthi02/pbi_dataset"
+    branch: "main"
+    base_path: "new_pipeline_output_without_description/pipeline_output"
+  local:
+    raw_dir: "data/raw"
+    docs_dir: "data/docs"
+    processed_dir: "data/processed"
+    schemas_dir: "data/schemas"
+  schema_pdf_sources:
+    - "d3_syntax_reference.pdf"
+    - "dax_svg_syntax_reference.pdf"
+    - "Python Syntax.pdf"
+    - "R Syntax.pdf"
+    - "vega_syntax_reference.pdf"
+    - "vega_lite_syntax_reference.pdf"
+  pdf_sources: []
+  pdf_chunk_tokens: 512
+  pdf_chunk_overlap: 64
+  confidence_threshold: 0.7
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+tokenization:
+  max_length: 4096
+  truncation: true
+  padding: false
+  log_token_stats: true
+model:
+  source: "huggingface"
+  hf_model_id: "Qwen/Qwen2.5-Coder-7B-Instruct"
+  load_in_8bit: true
+  load_in_4bit: false
+  dtype: "bfloat16"
+  max_seq_length: 4096
+  azure_blob:
+    account_name: "<your-storage-account>"
+    container_name: "<your-container>"
+    model_blob_prefix: "models/qwen25-coder-7b-instruct/"
+    local_download_dir: "model_cache/"
+lora:
+  r: 32
+  lora_alpha: 64
+  lora_dropout: 0.05
+  bias: "none"
+  target_modules: ["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"]
+  use_gradient_checkpointing: "unsloth"
+training:
+  output_dir: "outputs/checkpoints"
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  num_train_epochs: 3
+  learning_rate: 1.0e-4
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.03
+  weight_decay: 0.001
+  max_grad_norm: 1.0
+  bf16: true
+  tf32: true
+  gradient_checkpointing: true
+  save_steps: 500
+  save_total_limit: 3
+  logging_steps: 25
+  evaluation_strategy: "epoch"
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  report_to: "mlflow"
+  seed: 42
+  data_seed: 42
+  dataloader_num_workers: 4
+  remove_unused_columns: false
+  early_stopping_patience: 3
+output:
+  lora_adapter_dir: "outputs/lora_adapter"
+  results_dir: "outputs/results"
+mlflow:
+  experiment_name: "powernative-qwen25-finetune"
+  run_name: "qwen25-coder-7b-qlora-r32-v1"
+evaluation:
+  run_baseline: true
+  run_benchmark: true
+  benchmark_model: "claude-sonnet-4-6"
+  benchmark_max_samples: 10
+  metrics: ["pass_at_k","codebleu","precision_recall_f1","ragas","perplexity"]
+  ragas_enabled: true
+  perplexity_enabled: true
+prompt:
+  version: "v1"
+  system_prompt: "You are a Power BI engineering assistant specialising in DAX, M-Query, semantic models, and visual configuration. Answer precisely and only with what is asked."

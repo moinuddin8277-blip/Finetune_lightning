@@ -1,0 +1,55 @@
+# configs/train_job.yaml — Azure ML Command Job
+# Submit: az ml job create --file configs/train_job.yaml \
+#           --workspace-name <workspace> --resource-group <rg>
+
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+
+type: command
+experiment_name: powernative-qwen25-finetune
+display_name: powernative-qwen25-coder-7b-qlora
+
+compute: azureml:powernative-a100-cluster   # ← CHANGE to your AmlCompute cluster name
+
+# Managed identity — no keys in code/config
+identity:
+  type: managed
+
+# Budget guardrail — hard 6-hour wall-clock limit
+limits:
+  timeout: 21600
+
+environment:
+  name: powernative-finetuning-env
+  version: "1"
+  build:
+    path: .
+
+# Dataset versioning (register first: az ml data create ...)
+inputs:
+  dataset:
+    type: uri_folder
+    path: azureml:pbi-finetuning-dataset:1   # ← register with: az ml data create --name pbi-finetuning-dataset
+
+outputs:
+  checkpoints:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/outputs/checkpoints/
+  lora_adapter:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/outputs/lora_adapter/
+
+command: >-
+  python train_pipeline.py
+  --config configs/training_config.yaml
+  --data_dir ${{inputs.dataset}}
+  --checkpoint_dir ${{outputs.checkpoints}}
+  --adapter_dir ${{outputs.lora_adapter}}
+
+resources:
+  instance_type: Standard_NC24ads_A100_v4
+  instance_count: 1          # Single GPU — Unsloth does not support multi-GPU
+
+environment_variables:
+  TOKENIZERS_PARALLELISM: "false"
+  HF_MLFLOW_LOG_ARTIFACTS: "TRUE"
+  NCCL_DEBUG: "WARN"
